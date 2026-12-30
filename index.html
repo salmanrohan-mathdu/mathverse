@@ -118,6 +118,7 @@ if(s){const hit=topics.filter(t=>(t[1]+t[2]+t[4]).toLowerCase().includes(s)),fh=
 else if(t)body=h`<article key=${t[0]}><h2>${t[1]}</h2><button aria-pressed=${marks.includes(t[0])} onClick=${()=>save(t[0])}>${marks.includes(t[0])?"★ Saved":"☆ Save topic"}</button><div className="card"><p>${t[2]}</p>${t[3].map(x=>h`<${Tex} key=${x} t=${x}/>`)}<h3>Example</h3><p>${t[4]}</p><${Plot} data=${t[5]}/></div><a href="#lab">Try it in the lab</a></article>`;
 else if(page.startsWith("article-"))body=h`<${Article} key=${page} id=${page.slice(8)}/>`;
 else if(page==="formulas")body=h`<${Formulas}/>`;
+else if(page==="certificates")body=h`<${Certificates}/>`;
 else if(KINDS[page])body=h`<${Collection} key=${page} kind=${page}/>`;
 else if(page==="explore")body=h`<h2>Explore mathematics</h2>${cards(topics)}`;
 else if(page==="saved")body=h`<h2>Saved topics</h2>${marks.length?cards(topics.filter(t=>marks.includes(t[0]))):h`<p>Open a topic and press Save topic.</p>`}`;
