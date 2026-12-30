@@ -86,24 +86,17 @@ function Card({ p, owner, edit, reload }) {
     ${err && h`<p role="alert">${err}</p>`}</article>`;
 }
 function Projects() {
-  const [cat, setCat] = S("All"), [items, setItems] = S(() => sb ? null : PROJECTS.map(fromFile)), [owner, setOwner] = S(false), [form, setForm] = S(null), [login, setLogin] = S(false), [q, setQ] = S(""), [err, setErr] = S("");
-  const reload = async () => {
-    const { data, error } = await sb.from("projects").select("*").order("created_at", { ascending: false });
-    if (error) { setErr("Could not reach project storage. Showing the built-in list."); setItems(PROJECTS.map(fromFile)); } else { setErr(""); setItems(data); }
-  };
-  E(() => {
-    if (!sb) return;
-    reload();
-    const { data } = sb.auth.onAuthStateChange((_, s) => setOwner(s?.user?.email === EMAIL));
-    return () => data.subscription.unsubscribe();
-  }, []);
-  const list = (items || []).filter(p => (cat === "All" || p.category === cat) && (p.title + p.description + p.tech).toLowerCase().includes(q.toLowerCase()));
+  const [cat, setCat] = S("All"), [q, setQ] = S("");
+  const items = PROJECTS.map(fromFile);
+  const list = items.filter(p =>
+    (cat === "All" || p.category === cat) &&
+    (p.title + " " + p.description + " " + (p.tech || []).join(" ")).toLowerCase().includes(q.toLowerCase())
+  );
   return h`<section id="projects"><h2>Projects</h2>
-    <div><button className="hot add" onClick=${() => sb && !owner ? setLogin(true) : setForm({})}>+ Add New Project</button>
-    ${sb && h`<button onClick=${() => owner ? sb.auth.signOut() : setLogin(true)}>${owner ? "Sign out" : "Owner sign in"}</button>`}</div>
-    <input type="search" aria-label="Search projects" placeholder="Search projects" value=${q} onChange=${e => setQ(e.target.value)}/><div className="filters">${["All", ...CATEGORIES].map(k => h`<button key=${k} className=${k === cat ? "hot" : ""} aria-pressed=${k === cat} onClick=${() => setCat(k)}>${k}</button>`)}</div>
-    ${err && h`<p role="alert">${err}</p>`}
-    ${items === null ? h`<p className="card">Loading projects…</p>` : list.length ? h`<div className="grid">${list.map(p => h`<${Card} key=${p.id} p=${p} owner=${owner} edit=${setForm} reload=${reload}/>`)}</div>` : h`<p className="card">No projects in this category yet.</p>`}
-    ${form && h`<${ProjectForm} old=${form} ready=${!!sb && owner} close=${() => setForm(null)} done=${reload}/>`}
-    ${login && h`<${SignIn} close=${() => setLogin(false)}/>`}</section>`;
+    <p className="note">New projects are added by the site owner through the MathVerse GitHub repository. Visitors can browse and download projects, but cannot upload or edit them.</p>
+    <p>To add a project, upload its files to the <code>projects/</code> folder in GitHub, then add its details and file links to <code>projects.js</code>. GitHub Pages will publish the update automatically.</p>
+    <input type="search" aria-label="Search projects" placeholder="Search projects" value=${q} onChange=${e => setQ(e.target.value)}/>
+    <div className="filters">${["All", ...CATEGORIES].map(k => h`<button key=${k} className=${k === cat ? "hot" : ""} aria-pressed=${k === cat} onClick=${() => setCat(k)}>${k}</button>`)}</div>
+    ${list.length ? h`<div className="grid">${list.map(p => h`<${Card} key=${p.id} p=${p} owner=${false} edit=${() => {}} reload=${() => {}}/>`)}</div>` : h`<p className="card">No projects in this category yet.</p>`}
+  </section>`;
 }
