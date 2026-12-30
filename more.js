@@ -40,11 +40,11 @@ function Collection({kind,limit}){const k=KINDS[kind],owner=useOwner(),[items,re
   ${form&&h`<${ItemForm} kind=${kind} old=${form} ready=${!!sb&&owner} close=${()=>sf(null)} done=${reload}/>`}</section>`}
 function Certificates(){
   const items=[
-    {title:"Future Ready with Digital Skills",organization:"Passport to Earning Bangladesh / UNICEF",date:"December 26, 2026",image:"certificates/b3055fa1-66b9-402d-9c85-4e9eab645038.jpg"},
-    {title:"Basics in Machine Learning",organization:"UniAthena / Cambridge International Qualifications",date:"December 24, 2026",image:"certificates/bc7cf44b-6803-4d77-bf7b-233cccd38f2d.jpg"},
-    {title:"Excel Essentials for Workplace Productivity",organization:"Passport to Earning Bangladesh / UNICEF",date:"December 25, 2026",image:"certificates/c13dec71-22ed-4156-8360-1809f8b13d9d.jpg"},
-    {title:"Basics of Microsoft Power BI",organization:"UniAthena / Cambridge International Qualifications",date:"December 24, 2026",image:"certificates/efd349df-a7d5-4972-a578-87190a89f74b.jpg"},
-    {title:"Basics of Data Science",organization:"UniAthena / Cambridge International Qualifications",date:"December 23, 2026",image:"certificates/ffb56042-0061-4fc0-8a12-0c215c785227.jpg"}
+    {title:"Future Ready with Digital Skills",organization:"Passport to Earning Bangladesh / UNICEF",date:"December 26, 2026",image:"certificates/future-ready-digital-skills.jpg"},
+    {title:"Basics in Machine Learning",organization:"UniAthena / Cambridge International Qualifications",date:"December 24, 2026",image:"certificates/basics-machine-learning (1).jpg"},
+    {title:"Excel Essentials for Workplace Productivity",organization:"Passport to Earning Bangladesh / UNICEF",date:"December 25, 2026",image:"certificates/excel-essentials-workplace-productivity (1).jpg"},
+    {title:"Basics of Microsoft Power BI",organization:"UniAthena / Cambridge International Qualifications",date:"December 24, 2026",image:"certificates/basics-microsoft-power-bi (1).jpg"},
+    {title:"Basics of Data Science",organization:"UniAthena / Cambridge International Qualifications",date:"December 23, 2026",image:"certificates/basics-data-science.jpg"}
   ];
   return h`<section><h2>Certificates and Achievements</h2><p>Certificates and courses completed.</p><div className="grid">${items.map(i=>h`<article className="card" key=${i.title}><a href=${i.image} target="_blank" rel="noopener"><img src=${i.image} alt=${i.title} style=${{width:"100%",height:"auto",maxHeight:"22rem",objectFit:"contain",borderRadius:"12px"}}/></a><h3>${i.title}</h3><small>${i.organization} · ${i.date}</small><p><a className="btn" href=${i.image} target="_blank" rel="noopener">View certificate</a></p></article>`)}</div></section>`
 }
