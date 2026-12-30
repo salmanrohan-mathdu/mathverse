@@ -1,0 +1,22 @@
+// YOUR LINKS: paste your full LinkedIn address between the quotes.
+const SOCIAL = { linkedin: "https://www.linkedin.com/in/salman-f-rahman-b2a553458/", github: "https://github.com/salmanrohan-mathdu" };
+const EMAIL = "rohansalman298@gmail.com";
+const CATEGORIES = ["Pure Mathematics", "Applied Mathematics", "Optimization", "Financial Mathematics", "Programming", "Mathematical Research", "Numerical Analysis", "MATLAB", "Mathematica", "Python", "Academic Assignments"];
+
+// ADD PROJECTS: copy one { ... } block and put a comma between blocks.
+// Leave a link as "" to hide it. File paths are relative, e.g. "files/report.pdf".
+const PROJECTS = [
+  {
+    title: "MATHVERSE",
+    description: "An interactive website for exploring mathematics, with topic pages, a lab and quizzes.",
+    category: "Programming",
+    tech: ["React", "JavaScript", "Plotly.js", "MathJax"],
+    image: "images/mathverse.svg",
+    links: {
+      live: "https://salmanrohan-mathdu.github.io/mathverse/",
+      github: "https://github.com/salmanrohan-mathdu/mathverse",
+      paper: "",
+      pdf: ""
+    }
+  }
+];
