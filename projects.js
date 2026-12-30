@@ -3,8 +3,10 @@ const SOCIAL = { linkedin: "https://www.linkedin.com/in/salman-f-rahman-b2a55345
 const EMAIL = "rohansalman298@gmail.com";
 const CATEGORIES = ["Pure Mathematics", "Applied Mathematics", "Optimization", "Financial Mathematics", "Programming", "Mathematical Research", "Numerical Analysis", "MATLAB", "Mathematica", "Python", "Academic Assignments"];
 
-// ADD PROJECTS: copy one { ... } block and put a comma between blocks.
-// Leave a link as "" to hide it. File paths are relative, e.g. "files/report.pdf".
+// ADD PROJECTS: copy one project object and separate objects with commas.
+// Upload project files into the repository's projects/ folder first.
+// Use paths relative to the website root, e.g. "projects/calculus-notes/notes.pdf".
+// Use an image path for image, a PDF/file path for pdf, and "" when a link is not available.
 const PROJECTS = [
   {
     title: "MATHVERSE",
