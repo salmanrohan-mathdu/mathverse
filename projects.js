@@ -24,5 +24,5 @@ const PROJECTS = [
 // Mathematics Moments: put image files in the gallery/ folder, then list them here.
 // Filenames are case-sensitive. Separate entries with commas.
 const galleryPhotos = [
-  // { image: "gallery/photo-1.jpg", caption: "Exploring Mathematical Ideas" },
+  { image: "gallery/PXL_20251026_042906506~2.jpg", caption: "Department of Mathematics, University of Dhaka" },
 ];
