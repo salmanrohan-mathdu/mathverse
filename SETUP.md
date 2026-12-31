@@ -1,26 +1,11 @@
-# Manage MathVerse projects through GitHub
+# Connect permanent project storage (once)
+1. Create a free project at supabase.com.
+2. SQL Editor: run all of `supabase-setup.sql`, then all of `supabase-setup-2.sql`.
+3. Authentication > Users > Add user: rohansalman298@gmail.com, a strong password, auto-confirm on.
+4. Authentication > Sign In / Providers: turn OFF "Allow new users to sign up". Do not skip this.
+5. Copy the Project URL and publishable (anon) key into `config.js`.
+6. Deploy: on GitHub open your `mathverse` repository > Add file > Upload files, drag in everything inside the unzipped folder (keep `images/`), then Commit. Pages redeploys in a few minutes.
+7. On the live site: Projects > Owner sign in. Add a test project with a file, reload, download it, edit it, delete it.
 
-The Projects section is now a static catalogue. It does not use Supabase for project uploads, and visitors cannot upload, edit, or delete projects.
-
-## Add a project
-
-1. Open the [MathVerse repository](https://github.com/salmanrohan-mathdu/mathverse).
-2. Open the `projects/` folder and create a folder for your project, for example `projects/calculus-notes/`.
-3. Upload the project files there (for example a PDF, ZIP, or image thumbnail).
-4. Open `projects.js` in the repository and add a new object inside the `PROJECTS` array. Copy the existing MathVerse object as a template.
-5. Set the `image` field to the thumbnail path and `links.pdf` to the project file path. Paths are relative to the website root, for example:
-   - `image: "projects/calculus-notes/thumbnail.jpg"`
-   - `pdf: "projects/calculus-notes/notes.pdf"`
-6. Add a short description, category, and technologies. Set `links.live` or `links.github` if the project has those links.
-7. Commit the changes. GitHub Pages will update the website automatically after deployment finishes.
-
-## Important
-
-- Only you (or someone with write access to the GitHub repository) can add or change project files.
-- Website visitors can browse and download published project files, but cannot upload or edit them.
-- Keep project files reasonably small. GitHub repositories have file-size limits; avoid using this repository as storage for very large files.
-- Project cards, search, and category filters read from `projects.js`.
-
-## Other MathVerse sections
-
-This change applies only to the Projects section. Other site sections may still use the existing Supabase configuration in `config.js` and `manage.js`; do not remove those files or their scripts unless those sections are migrated separately.
+Notes: Free plan has about 1 GB file storage and pauses after a week of low activity (restore it in the dashboard). Uploaded files are public.
+Once connected, projects come from Supabase; `projects.js` is only the fallback.

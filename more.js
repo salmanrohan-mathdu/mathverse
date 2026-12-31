@@ -38,16 +38,6 @@ function Collection({kind,limit}){const k=KINDS[kind],owner=useOwner(),[items,re
     ${kind==="blog"&&h`<a className="btn hot" href=${"#article-"+i.id}>Read article</a>`}${i.file&&h`<a className="btn" href=${i.file+"?download="} target="_blank" rel="noopener">Download</a>`}${i.link&&h`<a className="btn" href=${i.link} target="_blank" rel="noopener">${kind==="certificates"?"Verify":"Open link"}</a>`}
     ${owner&&!limit&&h`<div><button onClick=${()=>sf(i.added?i:{title:i.title})}>Edit</button>${i.added&&h`<button onClick=${()=>remove(i)}>${sure===i.id?"Confirm delete":"Delete"}</button>`}</div>`}</article>`)}</div>`:h`<p className="card">Nothing here yet.</p>`}
   ${form&&h`<${ItemForm} kind=${kind} old=${form} ready=${!!sb&&owner} close=${()=>sf(null)} done=${reload}/>`}</section>`}
-function Certificates(){
-  const items=[
-    {title:"Future Ready with Digital Skills",organization:"Passport to Earning Bangladesh / UNICEF",date:"December 26, 2026",image:"certificates/future-ready-digital-skills.jpg"},
-    {title:"Basics in Machine Learning",organization:"UniAthena / Cambridge International Qualifications",date:"December 24, 2026",image:"certificates/basics-machine-learning (1).jpg"},
-    {title:"Excel Essentials for Workplace Productivity",organization:"Passport to Earning Bangladesh / UNICEF",date:"December 25, 2026",image:"certificates/excel-essentials-workplace-productivity (1).jpg"},
-    {title:"Basics of Microsoft Power BI",organization:"UniAthena / Cambridge International Qualifications",date:"December 24, 2026",image:"certificates/basics-microsoft-power-bi (1).jpg"},
-    {title:"Basics of Data Science",organization:"UniAthena / Cambridge International Qualifications",date:"December 23, 2026",image:"certificates/basics-data-science.jpg"}
-  ];
-  return h`<section><h2>Certificates and Achievements</h2><p>Certificates and courses completed.</p><div className="grid">${items.map(i=>h`<article className="card" key=${i.title}><a href=${i.image} target="_blank" rel="noopener"><img src=${i.image} alt=${i.title} style=${{width:"100%",height:"auto",maxHeight:"22rem",objectFit:"contain",borderRadius:"12px"}}/></a><h3>${i.title}</h3><small>${i.organization} · ${i.date}</small><p><a className="btn" href=${i.image} target="_blank" rel="noopener">View certificate</a></p></article>`)}</div></section>`
-}
 function Article({id}){const[items]=useItems("blog"),a=items.find(i=>i.id===id),el=React.useRef();
   E(()=>{if(!a)return;el.current.replaceChildren(...(a.body+(a.references?"\n\n## References\n\n"+a.references:"")).split(/\n\s*\n/).map(t=>{const img=t.match(/^!\[(.*)\]\((https:\/\/\S+)\)$/),n=document.createElement(img?"img":t.startsWith("## ")?"h3":"p");if(img){n.src=img[2];n.alt=img[1];n.style.maxWidth="100%"}else{n.textContent=t.replace(/^## /,"");n.style.whiteSpace="pre-line"}return n}));MathJax.typesetPromise?.([el.current])},[a]);
   if(!a)return h`<p>Article not found or still loading. <a href="#blog">Back to the blog</a></p>`;

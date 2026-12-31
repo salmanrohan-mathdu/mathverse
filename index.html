@@ -43,6 +43,10 @@ progress{width:100%;accent-color:var(--a)}
 .modal label{display:block;margin:.6rem 0;font-size:.9rem}.modal input:not([type=checkbox]),.modal textarea,.modal select{display:block;width:100%;margin:.2rem 0;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.45rem}.note{border-left:3px solid var(--b);padding-left:.7rem}
 table{border-collapse:collapse}td,th{border:1px solid var(--line);padding:.2rem .6rem}textarea{font:inherit;color:var(--ink);background:var(--card);width:100%}header a{font-size:.9rem}
 .card .tex{overflow-x:auto}@media print{header,button,input,select{display:none}}
+.moments{text-align:center;margin:3rem 0}.soon{border-block:1px solid var(--line);padding:2rem 1rem;color:var(--soft);font-size:.9rem}.soon span{display:block;font-size:2rem}
+.strip{display:flex;align-items:center;gap:.5rem}.rail{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;flex:1;min-width:0;padding:.5rem 0}
+.rail figure{flex:0 0 min(19rem,80%);margin:0;scroll-snap-align:start}.rail figure button{padding:0;margin:0;width:100%;border-radius:14px;overflow:hidden}.rail img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.light{width:min(60rem,96vw);text-align:center}.light img{max-width:100%;max-height:65dvh}@media(max-width:700px){.arrow{display:none}}
 </style>
 </head>
 <body>
@@ -59,6 +63,7 @@ table{border-collapse:collapse}td,th{border:1px solid var(--line);padding:.2rem 
 <script src="manage.js"></script>
 <script src="more.js"></script>
 <script src="lab2.js"></script>
+<script src="moments.js"></script>
 <script>
 const {useState:S,useEffect:E,useRef:R}=React,h=htm.bind(React.createElement),r=String.raw;
 const range=(a,b,n=300)=>Array.from({length:n+1},(_,i)=>a+(b-a)*i/n);
@@ -118,7 +123,6 @@ if(s){const hit=topics.filter(t=>(t[1]+t[2]+t[4]).toLowerCase().includes(s)),fh=
 else if(t)body=h`<article key=${t[0]}><h2>${t[1]}</h2><button aria-pressed=${marks.includes(t[0])} onClick=${()=>save(t[0])}>${marks.includes(t[0])?"★ Saved":"☆ Save topic"}</button><div className="card"><p>${t[2]}</p>${t[3].map(x=>h`<${Tex} key=${x} t=${x}/>`)}<h3>Example</h3><p>${t[4]}</p><${Plot} data=${t[5]}/></div><a href="#lab">Try it in the lab</a></article>`;
 else if(page.startsWith("article-"))body=h`<${Article} key=${page} id=${page.slice(8)}/>`;
 else if(page==="formulas")body=h`<${Formulas}/>`;
-else if(page==="certificates")body=h`<${Certificates}/>`;
 else if(KINDS[page])body=h`<${Collection} key=${page} kind=${page}/>`;
 else if(page==="explore")body=h`<h2>Explore mathematics</h2>${cards(topics)}`;
 else if(page==="saved")body=h`<h2>Saved topics</h2>${marks.length?cards(topics.filter(t=>marks.includes(t[0]))):h`<p>Open a topic and press Save topic.</p>`}`;
@@ -126,7 +130,7 @@ else if(page==="lab")body=h`<${Lab}/>`;
 else if(page==="challenges")body=h`<${Quiz}/>`;
 else if(page==="discoveries")body=h`<h2>Discoveries</h2><div className="grid">${facts.map(f=>h`<div className="card" key=${f[0]}><h3>${f[0]}</h3><${Tex} t=${f[1]}/><p>${f[2]}</p></div>`)}</div>`;
 else if(page==="people")body=h`<h2>Mathematicians</h2><div className="grid">${people.map(p=>h`<div className="card" key=${p[0]}><h3>${p[0]}</h3><small>${p[1]}</small><p>${p[2]}</p></div>`)}</div>`;
-else body=h`${["∑","π","∫","√x","∞","△","e^{iπ}","∇","ƒ(x)","∿"].map((c,i)=>h`<span aria-hidden="true" className="float" key=${c} style=${{left:(i*37)%92+"%",top:15+(i*23)%75+"%",animationDelay:-i+"s"}}>${c}</span>`)}<div style=${{padding:"9vh 0",position:"relative"}}><h1>MATHEMATICS IS MORE THAN NUMBERS.</h1><p><b>MathVerse: Exploring Mathematics Beyond Boundaries.</b></p><p>Salman F. Rahman, third-year Mathematics undergraduate at the University of Dhaka.</p><p>Discover the hidden beauty of mathematics, explore fascinating concepts, and interact with the language of the universe.</p><a className="btn hot" href="#explore">Explore Mathematics</a> <a className="btn" href="#lab">Enter the Interactive Lab</a></div><${About}/><${Projects}/>${cards(topics)}<section id="contact"><h2>Contact Me</h2><div className="card"><p>Questions, ideas or collaboration: write to <a href=${"mailto:"+EMAIL}>${EMAIL}</a>.</p><${Social}/></div></section>`;
+else body=h`${["∑","π","∫","√x","∞","△","e^{iπ}","∇","ƒ(x)","∿"].map((c,i)=>h`<span aria-hidden="true" className="float" key=${c} style=${{left:(i*37)%92+"%",top:15+(i*23)%75+"%",animationDelay:-i+"s"}}>${c}</span>`)}<div style=${{padding:"9vh 0",position:"relative"}}><h1>MATHEMATICS IS MORE THAN NUMBERS.</h1><p><b>MathVerse: Exploring Mathematics Beyond Boundaries.</b></p><p>Salman F. Rahman, third-year Mathematics undergraduate at the University of Dhaka.</p><p>Discover the hidden beauty of mathematics, explore fascinating concepts, and interact with the language of the universe.</p><a className="btn hot" href="#explore">Explore Mathematics</a> <a className="btn" href="#lab">Enter the Interactive Lab</a></div><${About}/><${Projects}/><${Moments}/>${cards(topics)}<section id="contact"><h2>Contact Me</h2><div className="card"><p>Questions, ideas or collaboration: write to <a href=${"mailto:"+EMAIL}>${EMAIL}</a>.</p><${Social}/></div></section>`;
 return h`<header><b>MathVerse</b>${[["home","Home"],...NAV,["explore","Explore"],["lab","Lab"],["discoveries","Discoveries"],["challenges","Challenges"],["formulas","Formulas"],["resources","Resources"],["blog","Blog"],["publications","Publications"],["certificates","Certificates"],["people","People"],["saved","Saved"]].map(([k,v])=>h`<a key=${k} href=${"#"+k} onClick=${()=>{sq("");if(page===k)go(k)}}>${v}</a>`)}<input type="search" aria-label="Search concepts" placeholder="Search concepts" value=${q} onChange=${e=>sq(e.target.value)}/><button onClick=${toggle}>Light / dark</button></header><main>${body}</main><footer className="grid"><div><h4>MATHVERSE</h4><p>Explore the beauty of mathematics. Created by Salman F. Rahman.</p></div><div><h4>Quick links</h4>${[["home","Home"],["explore","Explore"],["lab","Interactive lab"],["challenges","Challenges"],...NAV].map(([k,v])=>h`<div key=${k}><a href=${"#"+k} onClick=${()=>{sq("");if(page===k)go(k)}}>${v}</a></div>`)}</div><div><h4>Connect</h4><${Social}/><p><a href=${"mailto:"+EMAIL}>${EMAIL}</a></p><p>© ${new Date().getFullYear()} Salman F. Rahman. All rights reserved.</p></div></footer>`}
 MathJax.startup.promise.then(()=>ReactDOM.createRoot(document.getElementById("root")).render(h`<${App}/>`));
 </script>
