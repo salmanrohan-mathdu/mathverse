@@ -25,4 +25,5 @@ const PROJECTS = [
 // Filenames are case-sensitive. Separate entries with commas.
 const galleryPhotos = [
   { image: "gallery/PXL_20251026_042906506~2.jpg", caption: "Department of Mathematics, University of Dhaka" },
+  { image: "gallery/eecfe042-3866-430c-84d7-15b51e4f7fe0.jpg", caption: "Exploring Computational Mathematics" },
 ];
