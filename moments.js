@@ -1,3 +1,11 @@
+// Photos displayed in the Mathematics Moments section.
+const galleryPhotos = [
+  {
+    image: "gallery/PXL_20251026_042906506~2.jpg",
+    caption: "Department of Mathematics, University of Dhaka"
+  }
+];
+
 function Moments(){
   const[bad,setBad]=S([]),[open,setOpen]=S(null),[more,setMore]=S(false),row=React.useRef(),box=React.useRef();
   const photos=galleryPhotos.filter(p=>p&&p.image&&!bad.includes(p.image)),n=photos.length;
