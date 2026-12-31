@@ -7,6 +7,13 @@ publications:{title:"Publications and Research",one:"publication",fields:[["titl
 certificates:{title:"Certificates and Achievements",one:"certificate",fields:[["title","Certificate title"],["organization","Issuing organization"],["date","Completion date","date"],["link","Verification URL","url"],["file","Certificate image or PDF","doc"]]},
 skills:{title:"Skills",one:"skill",fields:[["title","Skill"],["level","Level (your own words)"]]}};
 const SKILLS=["LaTeX","MATLAB","Mathematica","Python","Mathematical Analysis","Optimization","Numerical Methods"].map(t=>({id:t,title:t}));
+const CERTIFICATES=[
+  {id:"basics-data-science",title:"Basics of Data Science",file:"certificates/basics-data-science.jpg"},
+  {id:"basics-machine-learning",title:"Basics of Machine Learning",file:"certificates/basics-machine-learning%20(1).jpg"},
+  {id:"basics-microsoft-power-bi",title:"Basics of Microsoft Power BI",file:"certificates/basics-microsoft-power-bi%20(1).jpg"},
+  {id:"excel-essentials",title:"Excel Essentials: Workplace Productivity",file:"certificates/excel-essentials-workplace-productivity%20(1).jpg"},
+  {id:"future-ready-digital-skills",title:"Future-Ready Digital Skills",file:"certificates/future-ready-digital-skills.jpg"}
+];
 const TYPES={pdf:["pdf"],img:["png","jpg","jpeg","webp"],doc:["pdf","png","jpg","jpeg","webp"]};
 function useOwner(){const[o,set]=S(false);E(()=>{if(!sb)return;const{data}=sb.auth.onAuthStateChange((_,s)=>set(s?.user?.email===EMAIL));return()=>data.subscription.unsubscribe()},[]);return o}
 function useItems(kind){const[list,set]=S([]),[err,se]=S("");const reload=async()=>{if(!sb)return;const{data,error}=await sb.from("items").select("*").order("created_at",{ascending:false});if(error)se("Could not load this content.");else set(data.filter(r=>r.kind===kind).map(r=>({...r.data,id:r.id,added:r.created_at.slice(0,10)})))};E(()=>{reload()},[kind]);return[list,reload,err]}
@@ -27,14 +34,14 @@ function ItemForm({kind,old,ready,close,done}){const[msg,set]=S(""),[busy,sb_]=S
   ${k.fields.map(([n,l,t,o])=>h`<label key=${n}>${l}${t==="area"?h`<textarea name=${n} rows=${n==="body"?12:3} required=${n==="body"} defaultValue=${old[n]}></textarea>`:t==="select"?h`<select name=${n} defaultValue=${old[n]||o[0]}>${o.map(x=>h`<option key=${x}>${x}</option>`)}</select>`:TYPES[t]?h`<input name=${n} type="file" accept=${TYPES[t].map(x=>"."+x).join(",")}/>`:h`<input name=${n} type=${t||"text"} required=${n==="title"} defaultValue=${old[n]||(n==="author"?"Salman F. Rahman":"")}/>`}</label>`)}
   <p role="status">${msg}</p><button className="hot" disabled=${!ready||busy}>Save</button></form><//>`}
 function Collection({kind,limit}){const k=KINDS[kind],owner=useOwner(),[items,reload,err]=useItems(kind),[q,sq]=S(""),[cat,sc]=S("All"),[form,sf]=S(null),[sure,ss]=S("");
-  const all=kind==="skills"&&!items.length?SKILLS:items;
+  const all=kind==="skills"&&!items.length?SKILLS:kind==="certificates"&&!items.length?CERTIFICATES:items;
   const list=all.filter(i=>(cat==="All"||i.category===cat)&&JSON.stringify(i).toLowerCase().includes(q.toLowerCase())).slice(0,limit);
   const remove=async i=>{if(sure!==i.id)return ss(i.id);const{data,error}=await sb.from("items").delete().eq("id",i.id).select();if(!error&&data.length){const p=[i.file_path,i.cover_path].filter(Boolean);if(p.length)await sb.storage.from(BUCKET).remove(p)}reload()};
   const cats=k.cats||k.fields.find(f=>f[0]==="category")?.[3];
   return h`<section><h2>${limit?"Latest: "+k.title:k.title}</h2>
   ${!limit&&h`<div><button className="hot add" onClick=${()=>sf({})}>+ Add ${k.one}</button>${kind!=="skills"&&h`<input type="search" aria-label="Search" placeholder="Search" value=${q} onChange=${e=>sq(e.target.value)}/>`}${cats&&h`<select aria-label="Filter" value=${cat} onChange=${e=>sc(e.target.value)}>${["All",...cats].map(c=>h`<option key=${c}>${c}</option>`)}</select>`}</div>`}
   ${err&&h`<p role="alert">${err}</p>`}
-  ${list.length?h`<div className="grid">${list.map(i=>h`<article className="card" key=${i.id}>${i.cover&&h`<img className="thumb" src=${i.cover} alt=""/>`}<h3>${i.title}</h3><small>${[i.category,i.level,i.organization,i.venue,i.date||(kind!=="skills"&&i.added)].filter(Boolean).join(", ")}</small>${i.authors&&h`<p>With ${i.authors}</p>`}<p>${i.description||i.abstract||""}</p>
+  ${list.length?h`<div className="grid">${list.map(i=>h`<article className="card" key=${i.id}>${i.cover&&h`<img className="thumb" src=${i.cover} alt=""/>`}${kind==="certificates"&&i.file&&h`<a href=${i.file} target="_blank" rel="noopener" aria-label=${"Open certificate: "+i.title}><img className="certificate-thumb" src=${i.file} alt=${i.title+" certificate"} loading="lazy"/></a>`}<h3>${i.title}</h3><small>${[i.category,i.level,i.organization,i.venue,i.date||(kind!=="skills"&&i.added)].filter(Boolean).join(", ")}</small>${i.authors&&h`<p>With ${i.authors}</p>`}<p>${i.description||i.abstract||""}</p>
     ${kind==="blog"&&h`<a className="btn hot" href=${"#article-"+i.id}>Read article</a>`}${i.file&&h`<a className="btn" href=${i.file+"?download="} target="_blank" rel="noopener">Download</a>`}${i.link&&h`<a className="btn" href=${i.link} target="_blank" rel="noopener">${kind==="certificates"?"Verify":"Open link"}</a>`}
     ${owner&&!limit&&h`<div><button onClick=${()=>sf(i.added?i:{title:i.title})}>Edit</button>${i.added&&h`<button onClick=${()=>remove(i)}>${sure===i.id?"Confirm delete":"Delete"}</button>`}</div>`}</article>`)}</div>`:h`<p className="card">Nothing here yet.</p>`}
   ${form&&h`<${ItemForm} kind=${kind} old=${form} ready=${!!sb&&owner} close=${()=>sf(null)} done=${reload}/>`}</section>`}
