@@ -20,6 +20,19 @@ const PROJECTS = [
     }
   },
   {
+    title: "Vectors, Matrices, Linear Transformations & Eigenvalues",
+    description: "An exploration of vector spaces, matrix transformations, eigenvalues and eigenvectors, including their theoretical foundations and applications.",
+    category: "Mathematical Research",
+    tech: ["Linear Algebra", "Vector Spaces", "Matrix Transformations", "Eigenvalues", "Eigenvectors"],
+    image: "",
+    links: {
+      live: "",
+      github: "",
+      paper: "",
+      pdf: "projects/vectors-matrix-transformations-eigenvalues-eigenvectors.pdf.pdf"
+    }
+  },
+  {
     title: "MATHVERSE",
     description: "An interactive website for exploring mathematics, with topic pages, a lab and quizzes.",
     category: "Programming",
