@@ -97,7 +97,7 @@ function Projects() {
     const { data } = sb.auth.onAuthStateChange((_, s) => setOwner(s?.user?.email === EMAIL));
     return () => data.subscription.unsubscribe();
   }, []);
-  const list = (items || []).filter(p => (cat === "All" || p.category === cat) && (p.title + p.description + p.tech).toLowerCase().includes(q.toLowerCase()));
+  const list = (items || []).filter(p => !/unsolved vault|solve it if you can/i.test(p.title || "")).filter(p => (cat === "All" || p.category === cat) && (p.title + p.description + p.tech).toLowerCase().includes(q.toLowerCase()));
   return h`<section id="projects"><h2>Projects</h2>
     <div><button className="hot add" onClick=${() => sb && !owner ? setLogin(true) : setForm({})}>+ Add New Project</button>
     ${sb && h`<button onClick=${() => owner ? sb.auth.signOut() : setLogin(true)}>${owner ? "Sign out" : "Owner sign in"}</button>`}</div>
