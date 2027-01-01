@@ -33,14 +33,6 @@ const PROJECTS = [
     }
   },
   {
-    title: "The Unsolved Vault",
-    description: "An interactive collection of famous open problems in mathematics, with accessible explanations, examples and challenges for curious problem-solvers.",
-    category: "Mathematical Research",
-    tech: ["Number Theory", "Complex Analysis", "Mathematical Research", "Conjectures"],
-    image: "images/unsolved-vault.svg",
-    links: { live: "#unsolved", github: "", paper: "", pdf: "" }
-  },
-  {
     title: "MATHVERSE",
     description: "An interactive website for exploring mathematics, with topic pages, a lab and quizzes.",
     category: "Programming",
