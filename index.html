@@ -3,18 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="icon" href="images/favicon.svg">
-<title>Salman F. Rahman | Mathematics Student at the University of Dhaka</title>
-<meta name="description" content="Official academic portfolio of Salman F. Rahman, a third-year Mathematics student at the University of Dhaka, Bangladesh. Explore his academic interests, mathematics projects, certificates and interactive MathVerse laboratory.">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<link rel="shortcut icon" href="images/favicon.svg">
+<meta name="theme-color" content="#090e2c">
+<title>MATHVERSE | Mathematics by Salman F. Rahman</title>
+<meta name="description" content="MATHVERSE is a mathematics learning and exploration website created by Salman F. Rahman, a Mathematics student at the University of Dhaka. Explore mathematical topics, interactive labs, projects, research and open problems.">
 <meta name="author" content="Salman F. Rahman">
 <meta name="robots" content="index, follow">
-<meta name="description" content="Official academic portfolio of Salman F. Rahman, Mathematics student at the University of Dhaka. Explore his mathematics projects, certificates and interactive mathematics lab.">
+
 <link rel="canonical" href="https://salmanrohan-mathdu.github.io/mathverse/">
-<meta property="og:title" content="Salman F. Rahman | Academic Portfolio">
+<meta property="og:site_name" content="MATHVERSE">
+<meta property="og:title" content="MATHVERSE | Mathematics by Salman F. Rahman">
 <meta property="og:description" content="Mathematics undergraduate at the University of Dhaka. Explore academic interests, projects, certificates and MathVerse.">
 <meta property="og:image" content="https://salmanrohan-mathdu.github.io/mathverse/images/profile.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Salman F. Rahman | Academic Portfolio">
+<meta name="twitter:title" content="MATHVERSE | Mathematics by Salman F. Rahman">
 <meta name="twitter:description" content="Mathematics undergraduate at the University of Dhaka, Bangladesh.">
 <meta name="twitter:image" content="https://salmanrohan-mathdu.github.io/mathverse/images/profile.jpg">
 <script type="application/ld+json">
@@ -48,7 +51,28 @@
 }
 </script>
 <meta property="og:type" content="website">
+<meta name="application-name" content="MATHVERSE">
 <meta property="og:url" content="https://salmanrohan-mathdu.github.io/mathverse/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "MATHVERSE",
+  "alternateName": ["Math Verse", "MathVerse by Salman F. Rahman"],
+  "url": "https://salmanrohan-mathdu.github.io/mathverse/",
+  "description": "A mathematics learning and exploration website featuring mathematical topics, interactive labs, projects, research and open problems.",
+  "inLanguage": "en",
+  "creator": {
+    "@type": "Person",
+    "name": "Salman F. Rahman",
+    "url": "https://salmanrohan-mathdu.github.io/mathverse/",
+    "sameAs": [
+      "https://www.linkedin.com/in/salman-f-rahman-b2a553458/",
+      "https://github.com/salmanrohan-mathdu"
+    ]
+  }
+}
+</script>
 <meta name="claude:search" content="MathVerse is a mathematics website with topic pages, an interactive lab with plotters and simulators, famous theorems, quizzes and mathematician profiles. It has a glowing navy design with a light mode.">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/all.min.js" data-auto-replace-svg="nest"></script>
@@ -204,7 +228,7 @@ else if(page==="challenges")body=h`<${Quiz}/>`;
 else if(page==="discoveries")body=h`<h2>Discoveries</h2><div className="grid">${facts.map(f=>h`<div className="card" key=${f[0]}><h3>${f[0]}</h3><${Tex} t=${f[1]}/><p>${f[2]}</p></div>`)}</div>`;
 else if(page==="people")body=h`<h2>Mathematicians</h2><div className="grid">${people.map(p=>h`<div className="card" key=${p[0]}><h3>${p[0]}</h3><small>${p[1]}</small><p>${p[2]}</p></div>`)}</div>`;
 else body=h`${["∑","π","∫","√x","∞","△","e^{iπ}","∇","ƒ(x)","∿"].map((c,i)=>h`<span aria-hidden="true" className="float" key=${c} style=${{left:(i*37)%92+"%",top:15+(i*23)%75+"%",animationDelay:-i+"s"}}>${c}</span>`)}<div style=${{padding:"9vh 0",position:"relative"}}><h1>Salman F. Rahman</h1><p><b>MathVerse: Exploring Mathematics Beyond Boundaries.</b></p><p>Salman F. Rahman, third-year Mathematics undergraduate at the University of Dhaka.</p><p>Discover the hidden beauty of mathematics, explore fascinating concepts, and interact with the language of the universe.</p><a className="btn hot" href="#explore">Explore Mathematics</a> <a className="btn" href="#lab">Enter the Interactive Lab</a></div><${About}/><section className="universe-teaser"><div className="card"><span className="universe-kicker">A NEW WAY TO EXPLORE</span><h2>The Mathematical Universe</h2><p>Discover daily theorems, solve mathematical challenges, explore interactive 3D surfaces and vector fields, simulate random walks and keep your research notes in one interactive space.</p><a className="btn hot" href="#universe">Explore the Mathematical Universe →</a></div></section><section className="universe-teaser" style=${{padding:"1rem 0"}}><a href="#unsolved" aria-label="Open the Unsolved Vault" style=${{display:"block",maxWidth:"760px",margin:"0 auto",textDecoration:"none"}}><img src="images/unsolved-vault.svg" alt="Think you can solve it? Enter the MATHVERSE Unsolved Vault" style=${{display:"block",width:"100%",borderRadius:"16px",boxShadow:"0 12px 35px #0003"}}/></a></section><${Projects}/><${Moments}/>${cards(topics)}<section id="contact"><h2>Contact Me</h2><div className="card"><p>Questions, ideas or collaboration: write to <a href=${"mailto:"+EMAIL}>${EMAIL}</a>.</p><${Social}/></div></section>`;
-return h`<header><b>MathVerse</b>${[["home","Home"],...NAV,["universe","Universe"],["explore","Explore"],["lab","Lab"],["discoveries","Discoveries"],["challenges","Challenges"],["formulas","Formulas"],["resources","Resources"],["blog","Blog"],["publications","Publications"],["certificates","Certificates"],["people","People"],["saved","Saved"]].map(([k,v])=>h`<a key=${k} href=${"#"+k} onClick=${()=>{sq("");if(page===k)go(k)}}>${v}</a>`)}<input type="search" aria-label="Search concepts" placeholder="Search concepts" value=${q} onChange=${e=>sq(e.target.value)}/><button onClick=${toggle}>Light / dark</button></header><main>${body}</main><footer className="grid"><div><h4>MATHVERSE</h4><p>Explore the beauty of mathematics. Created by Salman F. Rahman.</p></div><div><h4>Quick links</h4>${[["home","Home"],["explore","Explore"],["lab","Interactive lab"],["challenges","Challenges"],...NAV].map(([k,v])=>h`<div key=${k}><a href=${"#"+k} onClick=${()=>{sq("");if(page===k)go(k)}}>${v}</a></div>`)}</div><div><h4>Connect</h4><${Social}/><p><a href=${"mailto:"+EMAIL}>${EMAIL}</a></p><p>© ${new Date().getFullYear()} Salman F. Rahman. All rights reserved.</p></div></footer>`}
+return h`<header><b style=${{display:"inline-flex",alignItems:"center",gap:".55rem"}}><img src="images/mathverse-mark.svg" alt="" width="32" height="32" style=${{display:"block"}}/>MATHVERSE</b>${[["home","Home"],...NAV,["universe","Universe"],["explore","Explore"],["lab","Lab"],["discoveries","Discoveries"],["challenges","Challenges"],["formulas","Formulas"],["resources","Resources"],["blog","Blog"],["publications","Publications"],["certificates","Certificates"],["people","People"],["saved","Saved"]].map(([k,v])=>h`<a key=${k} href=${"#"+k} onClick=${()=>{sq("");if(page===k)go(k)}}>${v}</a>`)}<input type="search" aria-label="Search concepts" placeholder="Search concepts" value=${q} onChange=${e=>sq(e.target.value)}/><button onClick=${toggle}>Light / dark</button></header><main>${body}</main><footer className="grid"><div><h4>MATHVERSE</h4><p>Explore the beauty of mathematics. Created by Salman F. Rahman.</p></div><div><h4>Quick links</h4>${[["home","Home"],["explore","Explore"],["lab","Interactive lab"],["challenges","Challenges"],...NAV].map(([k,v])=>h`<div key=${k}><a href=${"#"+k} onClick=${()=>{sq("");if(page===k)go(k)}}>${v}</a></div>`)}</div><div><h4>Connect</h4><${Social}/><p><a href=${"mailto:"+EMAIL}>${EMAIL}</a></p><p>© ${new Date().getFullYear()} Salman F. Rahman. All rights reserved.</p></div></footer>`}
 MathJax.startup.promise.then(()=>ReactDOM.createRoot(document.getElementById("root")).render(h`<${App}/>`));
 </script>
 </body>
