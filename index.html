@@ -4,11 +4,49 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="images/favicon.svg">
-<title>Salman F. Rahman | Mathematics Student &amp; MathVerse</title>
+<title>Salman F. Rahman | Mathematics Student at the University of Dhaka</title>
+<meta name="description" content="Official academic portfolio of Salman F. Rahman, a third-year Mathematics student at the University of Dhaka, Bangladesh. Explore his academic interests, mathematics projects, certificates and interactive MathVerse laboratory.">
+<meta name="author" content="Salman F. Rahman">
+<meta name="robots" content="index, follow">
 <meta name="description" content="Official academic portfolio of Salman F. Rahman, Mathematics student at the University of Dhaka. Explore his mathematics projects, certificates and interactive mathematics lab.">
 <link rel="canonical" href="https://salmanrohan-mathdu.github.io/mathverse/">
-<meta property="og:title" content="MathVerse by Salman F. Rahman">
+<meta property="og:title" content="Salman F. Rahman | Academic Portfolio">
+<meta property="og:description" content="Mathematics undergraduate at the University of Dhaka. Explore academic interests, projects, certificates and MathVerse.">
 <meta property="og:image" content="https://salmanrohan-mathdu.github.io/mathverse/images/profile.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Salman F. Rahman | Academic Portfolio">
+<meta name="twitter:description" content="Mathematics undergraduate at the University of Dhaka, Bangladesh.">
+<meta name="twitter:image" content="https://salmanrohan-mathdu.github.io/mathverse/images/profile.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Salman F. Rahman",
+  "url": "https://salmanrohan-mathdu.github.io/mathverse/",
+  "image": "https://salmanrohan-mathdu.github.io/mathverse/images/profile.jpg",
+  "description": "Third-year Mathematics student at the Department of Mathematics, University of Dhaka, Bangladesh. Interested in pure and applied mathematics, mathematical research, optimization, financial mathematics and computational mathematics.",
+  "affiliation": {
+    "@type": "CollegeOrUniversity",
+    "name": "University of Dhaka",
+    "department": "Department of Mathematics"
+  },
+  "sameAs": [
+    "https://www.linkedin.com/in/salman-f-rahman-b2a553458/",
+    "https://github.com/salmanrohan-mathdu"
+  ],
+  "knowsAbout": [
+    "Mathematics",
+    "Pure Mathematics",
+    "Applied Mathematics",
+    "Optimization",
+    "Financial Mathematics",
+    "Stochastic Calculus",
+    "Numerical Analysis",
+    "Mathematical Modelling",
+    "Computational Mathematics"
+  ]
+}
+</script>
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://salmanrohan-mathdu.github.io/mathverse/">
 <meta name="claude:search" content="MathVerse is a mathematics website with topic pages, an interactive lab with plotters and simulators, famous theorems, quizzes and mathematician profiles. It has a glowing navy design with a light mode.">
@@ -50,7 +88,17 @@ table{border-collapse:collapse}td,th{border:1px solid var(--line);padding:.2rem 
 </style>
 </head>
 <body>
-<div id="root"><main>Loading MathVerse…</main></div>
+<div id="root">
+<main>
+<section aria-label="About Salman F. Rahman">
+<h1>Salman F. Rahman</h1>
+<p>Third-year Mathematics undergraduate at the Department of Mathematics, University of Dhaka, Bangladesh.</p>
+<p>This is my academic portfolio and MathVerse: a space for exploring mathematics, sharing projects, and learning through interactive mathematical tools.</p>
+<p>My academic interests include pure and applied mathematics, mathematical research, optimization, financial mathematics, stochastic calculus, numerical analysis, mathematical modelling, and computational mathematics.</p>
+<p><a href="https://www.linkedin.com/in/salman-f-rahman-b2a553458/">LinkedIn</a> · <a href="https://github.com/salmanrohan-mathdu">GitHub</a></p>
+</section>
+</main>
+</div>
 <script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
@@ -130,7 +178,7 @@ else if(page==="lab")body=h`<${Lab}/>`;
 else if(page==="challenges")body=h`<${Quiz}/>`;
 else if(page==="discoveries")body=h`<h2>Discoveries</h2><div className="grid">${facts.map(f=>h`<div className="card" key=${f[0]}><h3>${f[0]}</h3><${Tex} t=${f[1]}/><p>${f[2]}</p></div>`)}</div>`;
 else if(page==="people")body=h`<h2>Mathematicians</h2><div className="grid">${people.map(p=>h`<div className="card" key=${p[0]}><h3>${p[0]}</h3><small>${p[1]}</small><p>${p[2]}</p></div>`)}</div>`;
-else body=h`${["∑","π","∫","√x","∞","△","e^{iπ}","∇","ƒ(x)","∿"].map((c,i)=>h`<span aria-hidden="true" className="float" key=${c} style=${{left:(i*37)%92+"%",top:15+(i*23)%75+"%",animationDelay:-i+"s"}}>${c}</span>`)}<div style=${{padding:"9vh 0",position:"relative"}}><h1>MATHEMATICS IS MORE THAN NUMBERS.</h1><p><b>MathVerse: Exploring Mathematics Beyond Boundaries.</b></p><p>Salman F. Rahman, third-year Mathematics undergraduate at the University of Dhaka.</p><p>Discover the hidden beauty of mathematics, explore fascinating concepts, and interact with the language of the universe.</p><a className="btn hot" href="#explore">Explore Mathematics</a> <a className="btn" href="#lab">Enter the Interactive Lab</a></div><${About}/><${Projects}/><${Moments}/>${cards(topics)}<section id="contact"><h2>Contact Me</h2><div className="card"><p>Questions, ideas or collaboration: write to <a href=${"mailto:"+EMAIL}>${EMAIL}</a>.</p><${Social}/></div></section>`;
+else body=h`${["∑","π","∫","√x","∞","△","e^{iπ}","∇","ƒ(x)","∿"].map((c,i)=>h`<span aria-hidden="true" className="float" key=${c} style=${{left:(i*37)%92+"%",top:15+(i*23)%75+"%",animationDelay:-i+"s"}}>${c}</span>`)}<div style=${{padding:"9vh 0",position:"relative"}}><h1>Salman F. Rahman</h1><p><b>MathVerse: Exploring Mathematics Beyond Boundaries.</b></p><p>Salman F. Rahman, third-year Mathematics undergraduate at the University of Dhaka.</p><p>Discover the hidden beauty of mathematics, explore fascinating concepts, and interact with the language of the universe.</p><a className="btn hot" href="#explore">Explore Mathematics</a> <a className="btn" href="#lab">Enter the Interactive Lab</a></div><${About}/><${Projects}/><${Moments}/>${cards(topics)}<section id="contact"><h2>Contact Me</h2><div className="card"><p>Questions, ideas or collaboration: write to <a href=${"mailto:"+EMAIL}>${EMAIL}</a>.</p><${Social}/></div></section>`;
 return h`<header><b>MathVerse</b>${[["home","Home"],...NAV,["explore","Explore"],["lab","Lab"],["discoveries","Discoveries"],["challenges","Challenges"],["formulas","Formulas"],["resources","Resources"],["blog","Blog"],["publications","Publications"],["certificates","Certificates"],["people","People"],["saved","Saved"]].map(([k,v])=>h`<a key=${k} href=${"#"+k} onClick=${()=>{sq("");if(page===k)go(k)}}>${v}</a>`)}<input type="search" aria-label="Search concepts" placeholder="Search concepts" value=${q} onChange=${e=>sq(e.target.value)}/><button onClick=${toggle}>Light / dark</button></header><main>${body}</main><footer className="grid"><div><h4>MATHVERSE</h4><p>Explore the beauty of mathematics. Created by Salman F. Rahman.</p></div><div><h4>Quick links</h4>${[["home","Home"],["explore","Explore"],["lab","Interactive lab"],["challenges","Challenges"],...NAV].map(([k,v])=>h`<div key=${k}><a href=${"#"+k} onClick=${()=>{sq("");if(page===k)go(k)}}>${v}</a></div>`)}</div><div><h4>Connect</h4><${Social}/><p><a href=${"mailto:"+EMAIL}>${EMAIL}</a></p><p>© ${new Date().getFullYear()} Salman F. Rahman. All rights reserved.</p></div></footer>`}
 MathJax.startup.promise.then(()=>ReactDOM.createRoot(document.getElementById("root")).render(h`<${App}/>`));
 </script>
