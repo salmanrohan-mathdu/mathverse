@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#030b1d"/><stop offset=".55" stop-color="#071a3b"/><stop offset="1" stop-color="#130b32"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#ffe27a"/><stop offset="1" stop-color="#f3ad22"/></linearGradient>
+ <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#56e1ff"/><stop offset="1" stop-color="#386bff"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1200" height="800" fill="url(#bg)"/>
+<g opacity=".14" stroke="#5e9cff" fill="none">
+ <path d="M0 620L600 300 1200 620M0 670L600 350 1200 670M0 720L600 400 1200 720M0 570L600 250 1200 570"/>
+ <path d="M120 800L600 300 1080 800M240 800L600 300 960 800M360 800L600 300 840 800M480 800L600 300 720 800"/>
+ <circle cx="980" cy="185" r="135"/><ellipse cx="980" cy="185" rx="135" ry="48"/><ellipse cx="980" cy="185" rx="48" ry="135"/>
+</g>
+<g fill="#a9c7f5" opacity=".5" font-family="Georgia,serif" font-style="italic">
+ <text x="65" y="90" font-size="30">det(A − λI) = 0</text><text x="940" y="85" font-size="28">A ∈ ℝⁿˣⁿ</text>
+ <text x="890" y="750" font-size="24">T : ℝⁿ → ℝⁿ</text>
+</g>
+<text x="70" y="145" fill="#e8efff" font-family="Arial,sans-serif" font-size="22" letter-spacing="7">MATHEMATICAL RESEARCH PROJECT</text>
+<path d="M70 170H800" stroke="#d7e7ff" stroke-width="2" opacity=".7"/>
+<g font-family="Georgia,serif" font-weight="bold">
+ <text x="65" y="285" font-size="91" fill="#f5f7ff">Vectors, Matrices</text>
+ <text x="65" y="385" font-size="75" fill="#f5f7ff">and Linear</text>
+ <text x="65" y="480" font-size="88" fill="url(#gold)" font-style="italic">Transformations</text>
+ <text x="65" y="565" font-size="82" fill="#f5f7ff">&amp; <tspan fill="url(#gold)" font-style="italic">Eigenvalues</tspan></text>
+</g>
+<rect x="70" y="600" width="680" height="64" rx="30" fill="#081b3a" stroke="#e7b82e" stroke-width="2"/>
+<text x="410" y="642" fill="#ffe17a" text-anchor="middle" font-family="Georgia,serif" font-size="29" font-style="italic">Theory  •  Transformation  •  Applications</text>
+<g transform="translate(900 400)" filter="url(#glow)">
+ <path d="M0 130V-180M0 130L245 70M0 130L-105 220" stroke="#e8f3ff" stroke-width="4" fill="none"/>
+ <path d="M0 130L85 -5" stroke="url(#blue)" stroke-width="9" fill="none"/><path d="M85 -5l-25 18 30 11z" fill="#56dfff"/>
+ <path d="M0 130L190 -120" stroke="url(#gold)" stroke-width="9" fill="none"/><path d="M190 -120l-35 15 27 23z" fill="#ffd24a"/>
+ <path d="M0 130L-105 220" stroke="#e8f3ff" stroke-width="4" fill="none"/>
+ <text x="66" y="-28" fill="#78dfff" font-size="30" font-family="Georgia" font-style="italic">v</text>
+ <text x="180" y="-145" fill="#ffd24a" font-size="30" font-family="Georgia" font-style="italic">Av</text>
+ <text x="252" y="77" fill="#e8f3ff" font-size="30" font-family="Georgia" font-style="italic">y</text>
+ <text x="-125" y="245" fill="#e8f3ff" font-size="30" font-family="Georgia" font-style="italic">x</text>
+</g>
+<rect x="785" y="590" width="350" height="120" rx="16" fill="#06152e" stroke="#68bfff" stroke-width="2"/>
+<text x="960" y="660" fill="#f5f7ff" text-anchor="middle" font-family="Georgia,serif" font-size="42" font-style="italic">A v⃗ = λ v⃗</text>
+<path d="M70 710H1130" stroke="#526eaa" opacity=".6"/>
+<text x="70" y="755" fill="#9bb7e8" font-family="Arial,sans-serif" font-size="19" letter-spacing="3">VECTOR SPACES  •  EIGENVECTORS  •  MATRIX DIAGONALIZATION</text>
+</svg>
