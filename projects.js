@@ -7,6 +7,19 @@ const CATEGORIES = ["Pure Mathematics", "Applied Mathematics", "Optimization", "
 // Leave a link as "" to hide it. File paths are relative, e.g. "files/report.pdf".
 const PROJECTS = [
   {
+    title: "From Arithmetic to Stochastic Calculus",
+    description: "A mathematical exploration connecting foundational arithmetic and calculus with the ideas and framework of stochastic calculus.",
+    category: "Mathematical Research",
+    tech: ["Calculus", "Differential Equations", "Probability", "Stochastic Calculus"],
+    image: "",
+    links: {
+      live: "",
+      github: "",
+      paper: "",
+      pdf: "from-arithmetic-to-stochastic-calculus.pdf.pdf"
+    }
+  },
+  {
     title: "MATHVERSE",
     description: "An interactive website for exploring mathematics, with topic pages, a lab and quizzes.",
     category: "Programming",
