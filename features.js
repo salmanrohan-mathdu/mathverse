@@ -55,6 +55,56 @@ function MathSurfaceExplorer() {
   </div>`;
 }
 
+
+function MatrixTransformationLab() {
+  const [entries, setEntries] = S(["1","0","0","1"]);
+  const [showOriginal, setShowOriginal] = S(true);
+  const [showGrid, setShowGrid] = S(true);
+  const [shape, setShape] = S("Square");
+  const [a,b,c,d] = entries.map(Number);
+  const valid = entries.every(v => v.trim() !== "" && Number.isFinite(Number(v)));
+  const det = a*d-b*c;
+  const transform = ([x,y]) => [a*x+b*y,c*x+d*y];
+  const base = shape === "Triangle" ? [[0,0],[1.5,0],[0.5,1.5],[0,0]] : [[0,0],[1,0],[1,1],[0,1],[0,0]];
+  const traces = [];
+  const traceLine = (pts,name,color,width=1,dash="solid") => ({x:pts.map(p=>p[0]),y:pts.map(p=>p[1]),type:"scatter",mode:"lines",name,line:{color,width,dash},hoverinfo:"skip"});
+  if(valid && showGrid) {
+    for(let t=-2;t<=2.001;t+=0.5) {
+      const v1=[t,-2],v2=[t,2],h1=[-2,t],h2=[2,t];
+      traces.push(traceLine([transform(v1),transform(v2)],"Transformed grid","#16c7df",1));
+      traces.push(traceLine([transform(h1),transform(h2)],"Transformed grid","#16c7df",1));
+    }
+  }
+  if(valid && showOriginal) {
+    traces.push(traceLine(base,"Original shape","#9ca3af",2,"dot"));
+    traces.push(traceLine([[0,0],[1,0]],"Original e₁","#9ca3af",2,"dot"));
+    traces.push(traceLine([[0,0],[0,1]],"Original e₂","#9ca3af",2,"dot"));
+  }
+  if(valid) {
+    traces.push(traceLine(base.map(transform),"Transformed shape","#a78bfa",4));
+    traces.push(traceLine([[0,0],transform([1,0])],"T(e₁)","#f59e0b",4));
+    traces.push(traceLine([[0,0],transform([0,1])],"T(e₂)","#22c55e",4));
+  }
+  return h`<div className="matrix-transform-lab">
+    <p>Change the entries of a 2 × 2 matrix and watch the grid, shape and basis vectors transform in real time.</p>
+    <div className="universe-controls">
+      <label>Matrix A = <span className="matrix-entry-grid">
+        ${entries.map((v,i)=>h`<input key=${i} aria-label=${"matrix entry "+(i+1)} type="number" step="0.1" value=${v} onChange=${e=>setEntries(old=>old.map((x,j)=>j===i?e.target.value:x))}/>`)}
+      </span></label>
+      <label>Shape <select value=${shape} onChange=${e=>setShape(e.target.value)}><option>Square</option><option>Triangle</option></select></label>
+    </div>
+    <div className="universe-controls">
+      <label><input type="checkbox" checked=${showGrid} onChange=${e=>setShowGrid(e.target.checked)}/> Show transformed grid</label>
+      <label><input type="checkbox" checked=${showOriginal} onChange=${e=>setShowOriginal(e.target.checked)}/> Show original shape</label>
+      <button onClick=${()=>setEntries(["1","0","0","1"])}>Reset identity</button>
+      <button onClick=${()=>setEntries(["0","-1","1","0"])}>90° rotation</button>
+      <button onClick=${()=>setEntries(["2","0","0","1"])}>Stretch x-axis</button>
+    </div>
+    ${valid?h`<div className="universe-chart"><${Plot} data=${traces} layout=${{height:430,xaxis:{title:"x",zeroline:true,scaleanchor:"y",range:[-5,5]},yaxis:{title:"y",zeroline:true,range:[-5,5]},showlegend:false}}/></div>
+      <div className="universe-answer"><b>Determinant: ${det.toFixed(3)}</b><p>${Math.abs(det)<1e-9?"The transformation collapses the plane onto a line or a point; area becomes zero.":det<0?"Area is scaled by "+Math.abs(det).toFixed(3)+" and orientation is reversed.":"Area is scaled by "+det.toFixed(3)+" and orientation is preserved."}</p><p>T(e₁) = (${a}, ${c}) · T(e₂) = (${b}, ${d})</p></div>`:h`<p role="alert">Enter four valid numbers for the matrix.</p>`}
+  </div>`;
+}
+
 function FeatureHub() {
   const today = new Date();
   const dayKey = Math.floor(Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()) / 86400000);
@@ -73,7 +123,8 @@ function FeatureHub() {
       <article className="card universe-card"><div className="universe-label">TODAY’S THEOREM</div><h3>✦ ${theorem.name}</h3><div className="universe-formula">${theorem.formula}</div><p>${theorem.text}</p><a href="#formulas">Explore the Formula Library →</a></article>
       <article className="card universe-card"><div className="universe-label">DAILY MATH CHALLENGE</div><h3>Can you solve it?</h3><p className="universe-question">${challenge.q}</p><button className="hot" aria-expanded=${reveal} onClick=${() => setReveal(v => !v)}>${reveal ? "Hide solution" : "Reveal solution"}</button>${reveal && h`<div className="universe-answer"><b>Answer: ${challenge.a}</b><p>${challenge.why}</p></div>`}</article>
       <article className="card universe-card universe-wide"><div className="universe-label">EXPERIMENT WITH RANDOMNESS</div><h3>Random Walk Simulator</h3><p>Each step moves one unit up or down. Generate a new path and observe how a simple random process evolves.</p><div className="universe-controls"><label>Number of steps <input type="number" min="10" max="200" value=${steps} onChange=${e => setSteps(e.target.value)}/></label><button className="hot" onClick=${regenerate}>Generate new walk</button></div><div className="universe-chart"><${Plot} data=${[{x:walk.x,y:walk.y,type:"scatter",mode:"lines",name:"Random walk",line:{width:2}}]} layout=${{height:300,xaxis:{title:"Step"},yaxis:{title:"Position"},showlegend:false}}/></div><small>${walk.x.length - 1} steps · final position: ${walk.y[walk.y.length - 1]}</small></article>
-      <article className="card universe-card universe-wide"><div className="universe-label">EXPLORE IN THREE DIMENSIONS</div><h3>3D Mathematics Explorer</h3><MathSurfaceExplorer/></article>
+      <article className="card universe-card universe-wide"><div className="universe-label">EXPLORE IN THREE DIMENSIONS</div><h3>3D Plot Lab</h3><MathSurfaceExplorer/></article>
+      <article className="card universe-card universe-wide"><div className="universe-label">LINEAR ALGEBRA · INTERACTIVE LAB</div><h3>Matrix Transformation Lab</h3><MatrixTransformationLab/></article>
       <article className="card universe-card universe-wide"><div className="universe-label">YOUR RESEARCH DESK</div><h3>Research & Learning Notebook</h3><p>Keep a local note of questions, ideas, definitions or topics you want to investigate. Your note is saved in this browser on this device.</p><textarea className="universe-notes" rows="6" placeholder="Write a mathematical idea, research question or learning goal…" value=${note} onChange=${e => { setNote(e.target.value); setSaved(true); }}></textarea><div className="universe-note-footer"><small>${saved ? "Saved automatically in this browser." : "Your notes are stored locally in this browser."}</small><button onClick=${() => { setNote(""); setSaved(false); }}>Clear notes</button></div></article>
       <article className="card universe-card universe-wide"><div className="universe-label">CHOOSE YOUR NEXT DIRECTION</div><h3>Learning Roadmap</h3><p>Jump into a topic or tool and continue exploring.</p><div className="universe-roadmap"><a href="#t-linear"><b>01 · Linear Algebra</b><span>Vector spaces, matrices and eigenvalues</span></a><a href="#t-analysis"><b>02 · Real Analysis</b><span>Limits, continuity and convergence</span></a><a href="#t-abstract"><b>03 · Abstract Algebra</b><span>Groups, rings and fields</span></a><a href="#lab"><b>04 · Interactive Lab</b><span>Experiment with mathematical tools</span></a><a href="#challenges"><b>05 · More Challenges</b><span>Test your mathematical understanding</span></a><a href="#discoveries"><b>06 · Mathematical Discoveries</b><span>Explore surprising mathematical facts</span></a></div></article>
     </div>
