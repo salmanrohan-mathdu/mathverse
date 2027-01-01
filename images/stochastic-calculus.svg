@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#050b20"/><stop offset=".55" stop-color="#101447"/><stop offset="1" stop-color="#25104a"/></linearGradient>
+ <linearGradient id="curve" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#41d8ff"/><stop offset=".55" stop-color="#a56bff"/><stop offset="1" stop-color="#ffd45c"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1200" height="800" fill="url(#bg)"/>
+<g stroke="#7194ff" opacity=".13" fill="none">
+ <path d="M80 120H1120M80 190H1120M80 260H1120M80 330H1120M80 400H1120M80 470H1120M80 540H1120M80 610H1120M80 680H1120"/>
+ <path d="M120 80V710M220 80V710M320 80V710M420 80V710M520 80V710M620 80V710M720 80V710M820 80V710M920 80V710M1020 80V710"/>
+</g>
+<text x="75" y="95" fill="#c8d9ff" font-family="Arial,sans-serif" font-size="22" letter-spacing="7">MATHEMATICAL RESEARCH PROJECT</text>
+<path d="M75 125H1125" stroke="#7899d8" opacity=".6"/>
+<g fill="#dce8ff" font-family="Georgia,serif" font-style="italic" opacity=".5">
+ <text x="760" y="185" font-size="35">dX = μ dt + σ dW</text><text x="820" y="710" font-size="28">W(t) : Brownian motion</text>
+</g>
+<text x="75" y="260" fill="#f6f7ff" font-family="Georgia,serif" font-size="78" font-weight="bold">From Arithmetic</text>
+<text x="75" y="350" fill="#f6f7ff" font-family="Georgia,serif" font-size="78" font-weight="bold">to Stochastic</text>
+<text x="75" y="445" fill="#ffd45c" font-family="Georgia,serif" font-size="92" font-weight="bold" font-style="italic">Calculus</text>
+<rect x="78" y="490" width="540" height="58" rx="28" fill="#111b49" stroke="#9a77ff" stroke-width="2"/>
+<text x="348" y="528" text-anchor="middle" fill="#d9caff" font-family="Georgia,serif" font-size="26">From foundations to randomness</text>
+<g transform="translate(690 250)">
+ <path d="M0 350V0M0 350H440" stroke="#dce8ff" stroke-width="4" fill="none"/>
+ <path d="M0 350 C45 340 58 295 95 305 S150 245 185 270 S245 175 280 205 S335 110 370 145 S405 60 440 75" fill="none" stroke="url(#curve)" stroke-width="8" filter="url(#glow)"/>
+ <path d="M0 350L95 305L185 270L280 205L370 145L440 75" stroke="#ffd45c" stroke-width="2" stroke-dasharray="8 12" opacity=".6" fill="none"/>
+ <path d="M0 350V305H95V270H185V205H280V145H370V75H440V350Z" fill="#5b63ff" opacity=".10"/>
+ <text x="-30" y="-20" fill="#dce8ff" font-family="Georgia,serif" font-size="28" font-style="italic">f(x)</text>
+ <text x="450" y="385" fill="#dce8ff" font-family="Georgia,serif" font-size="28" font-style="italic">t</text>
+ <text x="14" y="385" fill="#b5c8ed" font-family="Georgia,serif" font-size="22">0</text>
+</g>
+<rect x="75" y="600" width="1050" height="105" rx="18" fill="#080f2c" stroke="#4e7bda" stroke-width="2"/>
+<text x="110" y="645" fill="#f4f6ff" font-family="Arial,sans-serif" font-size="24">CALCULUS  •  DIFFERENTIAL EQUATIONS  •  PROBABILITY</text>
+<text x="110" y="680" fill="#aebfe9" font-family="Arial,sans-serif" font-size="20" letter-spacing="2">A MATHEMATICAL JOURNEY INTO STOCHASTIC MODELS</text>
+</svg>
