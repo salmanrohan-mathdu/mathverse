@@ -24,7 +24,7 @@ const PROJECTS = [
     description: "An exploration of vector spaces, matrix transformations, eigenvalues and eigenvectors, including their theoretical foundations and applications.",
     category: "Mathematical Research",
     tech: ["Linear Algebra", "Vector Spaces", "Matrix Transformations", "Eigenvalues", "Eigenvectors"],
-    image: "",
+    image: "images/vectors-eigenvalues.svg",
     links: {
       live: "",
       github: "",
