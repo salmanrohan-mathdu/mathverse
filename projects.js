@@ -11,7 +11,7 @@ const PROJECTS = [
     description: "A mathematical exploration connecting foundational arithmetic and calculus with the ideas and framework of stochastic calculus.",
     category: "Mathematical Research",
     tech: ["Calculus", "Differential Equations", "Probability", "Stochastic Calculus"],
-    image: "",
+    image: "images/stochastic-calculus.svg",
     links: {
       live: "",
       github: "",
