@@ -194,6 +194,26 @@ table{border-collapse:collapse}td,th{border:1px solid var(--line);padding:.2rem 
 .mv-ai-footnote{margin:0;padding:0 10px 9px;font-size:.65rem;text-align:center;color:var(--soft)}
 @media(max-width:600px){.mv-ai-widget{right:14px;bottom:14px}.mv-ai-launcher{height:54px;min-width:54px;padding:0 15px}.mv-ai-panel{right:0;bottom:66px;width:calc(100vw - 28px);height:min(72dvh,590px)}}
 
+
+/* Responsive navigation: keep the full link set inside a compact mobile menu */
+.site-header{align-items:center}
+.site-brand{flex:1 1 auto;min-width:0}
+.nav-menu{display:contents}
+.nav-toggle{display:none;align-items:center;justify-content:center;gap:.45rem;padding:.55rem .8rem;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-weight:700}
+.nav-toggle-label{font-size:.82rem}
+.nav-menu>a{white-space:nowrap}
+@media(max-width:700px){
+  .site-header{display:flex;flex-wrap:wrap;gap:.65rem;padding:.75rem}
+  .site-brand{font-size:1.1rem!important}
+  .nav-toggle{display:inline-flex;flex:0 0 auto}
+  .nav-menu{display:none;flex:1 0 100%;width:100%;flex-direction:column;align-items:stretch;gap:.25rem;padding:.65rem;margin-top:.2rem;border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:0 12px 30px #0002}
+  .nav-menu.is-open{display:flex}
+  .nav-menu>a{display:block;width:100%;padding:.65rem .75rem;border-radius:9px;font-size:.95rem}
+  .nav-menu>a:hover,.nav-menu>a:focus-visible{background:#7c3aed20;outline:none}
+  .nav-menu input[type=search]{width:100%;margin:.45rem 0 .2rem}
+  .nav-menu .theme-toggle{width:100%;margin:.2rem 0;text-align:left}
+}
+
 </style>
 </head>
 <body>
@@ -356,7 +376,7 @@ function MathVerseChat(){
   );
 }
 
-function App(){const[page,sp]=S(location.hash.slice(1)||"home"),[marks,sm]=S(load),[q,sq]=S(""),[,theme]=S(0);
+function App(){const[page,sp]=S(location.hash.slice(1)||"home"),[marks,sm]=S(load),[q,sq]=S(""),[,theme]=S(0),[menuOpen,setMenuOpen]=S(false);
 E(()=>{const f=()=>{sp(location.hash.slice(1)||"home");sq("");if(!SECTIONS.includes(location.hash.slice(1)))scrollTo(0,0)};addEventListener("hashchange",f);return()=>removeEventListener("hashchange",f)},[]);
 E(()=>{if(SECTIONS.includes(page))go(page)},[page]);
 const toggle=()=>{const d=document.documentElement;d.dataset.theme=d.dataset.theme==="dark"?"light":"dark";theme(x=>x+1)};
@@ -377,7 +397,7 @@ else if(page==="challenges")body=h`<${Quiz}/>`;
 else if(page==="discoveries")body=h`<h2>Discoveries</h2><div className="grid">${facts.map(f=>h`<div className="card" key=${f[0]}><h3>${f[0]}</h3><${Tex} t=${f[1]}/><p>${f[2]}</p></div>`)}</div>`;
 else if(page==="people")body=h`<h2>Mathematicians</h2><div className="grid">${people.map(p=>h`<div className="card" key=${p[0]}><h3>${p[0]}</h3><small>${p[1]}</small><p>${p[2]}</p></div>`)}</div>`;
 else body=h`${["∑","π","∫","√x","∞","△","e^{iπ}","∇","ƒ(x)","∿"].map((c,i)=>h`<span aria-hidden="true" className="float" key=${c} style=${{left:(i*37)%92+"%",top:15+(i*23)%75+"%",animationDelay:-i+"s"}}>${c}</span>`)}<div style=${{padding:"9vh 0",position:"relative"}}><h1>Salman F. Rahman</h1><p><b>MathVerse: Exploring Mathematics Beyond Boundaries.</b></p><p>Salman F. Rahman, third-year Mathematics undergraduate at the University of Dhaka.</p><p>Discover the hidden beauty of mathematics, explore fascinating concepts, and interact with the language of the universe.</p><a className="btn hot" href="#explore">Explore Mathematics</a> <a className="btn" href="#lab">Enter the Interactive Lab</a></div><${About}/><${MathVerseChat}/><section className="universe-teaser"><div className="card"><span className="universe-kicker">A NEW WAY TO EXPLORE</span><h2>The Mathematical Universe</h2><p>Discover daily theorems, solve mathematical challenges, explore interactive 3D surfaces and vector fields, simulate random walks and keep your research notes in one interactive space.</p><a className="btn hot" href="#universe">Explore the Mathematical Universe →</a></div></section><section className="universe-teaser" style=${{padding:"1rem 0"}}><a href="#unsolved" aria-label="Open the Unsolved Vault" style=${{display:"block",maxWidth:"760px",margin:"0 auto",textDecoration:"none"}}><img src="images/unsolved-vault.svg" alt="Think you can solve it? Enter the MATHVERSE Unsolved Vault" style=${{display:"block",width:"100%",borderRadius:"16px",boxShadow:"0 12px 35px #0003"}}/></a></section><${Projects}/><${Moments}/>${cards(topics)}<section id="contact"><h2>Contact Me</h2><div className="card"><p>Questions, ideas or collaboration: write to <a href=${"mailto:"+EMAIL}>${EMAIL}</a>.</p><${Social}/></div></section>`;
-return h`<header><b style=${{display:"inline-flex",alignItems:"center",gap:".55rem"}}><img src="images/mathverse-mark.svg" alt="" width="32" height="32" style=${{display:"block"}}/>MATHVERSE</b>${[["home","Home"],...NAV,["universe","Universe"],["explore","Explore"],["lab","Lab"],["discoveries","Discoveries"],["challenges","Challenges"],["formulas","Formulas"],["resources","Resources"],["blog","Blog"],["publications","Publications"],["certificates","Certificates"],["people","People"],["saved","Saved"]].map(([k,v])=>h`<a key=${k} href=${"#"+k} onClick=${()=>{sq("");if(page===k)go(k)}}>${v}</a>`)}<input type="search" aria-label="Search concepts" placeholder="Search concepts" value=${q} onChange=${e=>sq(e.target.value)}/><button onClick=${toggle}>Light / dark</button></header><main>${body}</main><footer className="grid"><div><h4>MATHVERSE</h4><p>Explore the beauty of mathematics. Created by Salman F. Rahman.</p></div><div><h4>Quick links</h4>${[["home","Home"],["explore","Explore"],["lab","Interactive lab"],["challenges","Challenges"],...NAV].map(([k,v])=>h`<div key=${k}><a href=${"#"+k} onClick=${()=>{sq("");if(page===k)go(k)}}>${v}</a></div>`)}</div><div><h4>Connect</h4><${Social}/><p><a href=${"mailto:"+EMAIL}>${EMAIL}</a></p><p>© ${new Date().getFullYear()} Salman F. Rahman. All rights reserved.</p></div></footer>`}
+return h`<header className="site-header"><b className="site-brand" style=${{display:"inline-flex",alignItems:"center",gap:".55rem"}}><img src="images/mathverse-mark.svg" alt="" width="32" height="32" style=${{display:"block"}}/>MATHVERSE</b><button className="nav-toggle" type="button" aria-label=${menuOpen?"Close navigation menu":"Open navigation menu"} aria-expanded=${menuOpen} onClick=${()=>setMenuOpen(v=>!v)}><span aria-hidden="true">${menuOpen?"✕":"☰"}</span><span className="nav-toggle-label">${menuOpen?"Close":"Menu"}</span></button><nav className=${"nav-menu"+(menuOpen?" is-open":"")} aria-label="Main navigation">${[["home","Home"],...NAV,["universe","Universe"],["explore","Explore"],["lab","Lab"],["discoveries","Discoveries"],["challenges","Challenges"],["formulas","Formulas"],["resources","Resources"],["blog","Blog"],["publications","Publications"],["certificates","Certificates"],["people","People"],["saved","Saved"]].map(([k,v])=>h`<a key=${k} href=${"#"+k} onClick=${()=>{sq("");setMenuOpen(false);if(page===k)go(k)}}>${v}</a>`)}<input type="search" aria-label="Search concepts" placeholder="Search concepts" value=${q} onChange=${e=>sq(e.target.value)}/><button className="theme-toggle" onClick=${toggle}>Light / dark</button></nav></header><main>${body}</main><footer className="grid"><div><h4>MATHVERSE</h4><p>Explore the beauty of mathematics. Created by Salman F. Rahman.</p></div><div><h4>Quick links</h4>${[["home","Home"],["explore","Explore"],["lab","Interactive lab"],["challenges","Challenges"],...NAV].map(([k,v])=>h`<div key=${k}><a href=${"#"+k} onClick=${()=>{sq("");if(page===k)go(k)}}>${v}</a></div>`)}</div><div><h4>Connect</h4><${Social}/><p><a href=${"mailto:"+EMAIL}>${EMAIL}</a></p><p>© ${new Date().getFullYear()} Salman F. Rahman. All rights reserved.</p></div></footer>`}
 MathJax.startup.promise.then(()=>ReactDOM.createRoot(document.getElementById("root")).render(h`<${App}/>`));
 </script>
 </body>
