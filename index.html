@@ -156,10 +156,14 @@ table{border-collapse:collapse}td,th{border:1px solid var(--line);padding:.2rem 
 /* Compact floating MATHVERSE AI launcher and chat panel */
 .mv-ai-section,.mv-ai-heading{display:none!important}
 .mv-ai-widget{position:fixed;right:24px;bottom:24px;z-index:9999;font-family:inherit}
-.mv-ai-launcher{display:flex;align-items:center;justify-content:center;gap:8px;min-width:58px;height:58px;padding:0 17px;border:0;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;box-shadow:0 8px 28px #0004;cursor:pointer;font:700 .9rem inherit;transition:transform .2s,box-shadow .2s}
-.mv-ai-launcher:hover{transform:translateY(-2px);box-shadow:0 12px 34px #0005}
-.mv-ai-launcher-icon{font-size:1.55rem;line-height:1}
-.mv-ai-launcher-label{font-size:.86rem;white-space:nowrap}
+.mv-ai-launcher{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;gap:9px;min-width:132px;height:58px;padding:0 19px;border:1px solid #ffffff55;border-radius:999px;background:linear-gradient(115deg,#6d28d9 0%,#4f46e5 48%,#0891b2 100%);color:#fff;box-shadow:0 8px 24px #4f46e566,0 0 0 4px #8b5cf622;cursor:pointer;font:700 .92rem Sora,system-ui,sans-serif;letter-spacing:.01em;transition:transform .22s ease,box-shadow .22s ease,filter .22s ease;animation:mv-ai-glow 3s ease-in-out infinite}
+.mv-ai-launcher::before{content:"";position:absolute;inset:1px;border-radius:inherit;background:linear-gradient(110deg,#ffffff20,transparent 45%,#ffffff18);z-index:-1}
+.mv-ai-launcher:hover{transform:translateY(-3px) scale(1.035);filter:brightness(1.12);box-shadow:0 13px 32px #4f46e588,0 0 0 6px #8b5cf62b}
+.mv-ai-launcher:focus-visible{outline:3px solid #22d3ee;outline-offset:4px}
+.mv-ai-launcher-icon{display:grid;place-items:center;width:29px;height:29px;border-radius:50%;background:#ffffff24;font-size:1.35rem;line-height:1;text-shadow:0 0 12px #fff}
+.mv-ai-launcher-label{font-size:.9rem;white-space:nowrap}
+@keyframes mv-ai-glow{0%,100%{box-shadow:0 8px 24px #4f46e566,0 0 0 4px #8b5cf622}50%{box-shadow:0 10px 30px #4f46e588,0 0 0 6px #8b5cf62b}}
+@media(prefers-reduced-motion:reduce){.mv-ai-launcher{animation:none;transition:none}}
 .mv-ai-panel{position:absolute;right:0;bottom:72px;width:min(390px,calc(100vw - 28px));height:min(570px,calc(100dvh - 115px));display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);box-shadow:0 18px 60px #0004}
 /* Keep the AI window fully opaque for clear readability */
 :root .mv-ai-panel{background:#10172f}
