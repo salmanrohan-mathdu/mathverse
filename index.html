@@ -161,6 +161,9 @@ table{border-collapse:collapse}td,th{border:1px solid var(--line);padding:.2rem 
 .mv-ai-launcher-icon{font-size:1.55rem;line-height:1}
 .mv-ai-launcher-label{font-size:.86rem;white-space:nowrap}
 .mv-ai-panel{position:absolute;right:0;bottom:72px;width:min(390px,calc(100vw - 28px));height:min(570px,calc(100dvh - 115px));display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);box-shadow:0 18px 60px #0004}
+/* Keep the AI window fully opaque for clear readability */
+:root .mv-ai-panel{background:#10172f}
+:root[data-theme="light"] .mv-ai-panel{background:#ffffff}
 .mv-ai-panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 15px;border-bottom:1px solid var(--line);background:linear-gradient(120deg,#7c3aed18,#0891b218)}
 .mv-ai-brand{display:flex;align-items:center;gap:10px;font-weight:750;font-size:.92rem}
 .mv-ai-brand small{display:block;margin-top:2px;font-size:.7rem;font-weight:400;color:var(--soft)}
