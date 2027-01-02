@@ -214,6 +214,59 @@ table{border-collapse:collapse}td,th{border:1px solid var(--line);padding:.2rem 
   .nav-menu .theme-toggle{width:100%;margin:.2rem 0;text-align:left}
 }
 
+
+/* Polished phone layout: balanced type, spacing and touch targets */
+@media (max-width:600px){
+  body{font-size:15px;line-height:1.58}
+  main,footer{width:100%;padding:.8rem .9rem}
+  .site-header{width:100%;padding:.7rem .9rem;gap:.55rem}
+  .site-brand{font-size:1.02rem!important;letter-spacing:-.025em}
+  .site-brand img{width:29px;height:29px}
+  .nav-toggle{padding:.48rem .68rem;border-radius:10px;font-size:.86rem}
+  .nav-menu{padding:.5rem;gap:.15rem;border-radius:14px}
+  .nav-menu>a{padding:.55rem .65rem;font-size:.88rem}
+  h1{font-size:clamp(1.9rem,8vw,2.55rem);line-height:1.12;letter-spacing:-.035em;margin:.65em 0}
+  h2{font-size:1.45rem;line-height:1.25}
+  h3{font-size:1.08rem;line-height:1.35}
+  p{margin:.55rem 0 .85rem}
+  section[id]{padding-top:1.8rem;scroll-margin-top:.7rem}
+  .card{padding:.9rem;border-radius:14px;margin-bottom:.75rem}
+  .grid,#projects .grid{grid-template-columns:minmax(0,1fr);gap:.75rem}
+  .universe-hero{padding:1.15rem .95rem;border-radius:16px;margin-bottom:.9rem}
+  .universe-hero h2{font-size:1.55rem}
+  .universe-formula{font-size:1rem;padding:.75rem}
+  .universe-question{font-size:1rem;min-height:0}
+  .universe-controls{gap:.4rem}
+  .universe-controls label{width:100%;justify-content:space-between}
+  .universe-controls input{width:5.5rem}
+  .universe-roadmap{grid-template-columns:minmax(0,1fr);gap:.55rem}
+  .tag{font-size:.78rem;padding:.18rem .65rem}
+  button,input,select,.btn{font-size:.9rem;padding:.48rem .7rem}
+  textarea{font-size:.92rem}
+  .about{gap:1rem}
+  .photo{width:min(12rem,78vw);border-radius:20px}
+  .moments{margin:1.8rem 0}
+  .rail figure{flex-basis:84%}
+  table{display:block;max-width:100%;overflow-x:auto;white-space:nowrap}
+  footer.grid{gap:.7rem}
+  .mv-ai-widget{right:12px;bottom:max(12px,env(safe-area-inset-bottom))}
+  .mv-ai-launcher{height:46px;min-width:46px;padding:0 13px;gap:7px;font-size:.82rem}
+  .mv-ai-launcher-icon{width:25px;height:25px;font-size:1.15rem}
+  .mv-ai-launcher-label{font-size:.8rem}
+  .mv-ai-panel{right:0;bottom:57px;width:calc(100vw - 24px);height:min(66dvh,500px);border-radius:16px}
+  .mv-ai-panel-head{padding:10px 12px}
+  .mv-ai-messages{padding:10px;gap:8px}
+  .mv-ai-form{padding:8px;gap:7px}
+  .mv-ai-form textarea{font-size:.86rem;min-height:40px;padding:9px}
+  .mv-ai-send{width:40px;height:40px}
+}
+@media (max-width:380px){
+  main,footer{padding-left:.75rem;padding-right:.75rem}
+  .site-brand{font-size:.94rem!important}
+  .mv-ai-launcher-label{font-size:.74rem}
+  .mv-ai-panel{width:calc(100vw - 20px);height:min(63dvh,460px)}
+}
+
 </style>
 </head>
 <body>
