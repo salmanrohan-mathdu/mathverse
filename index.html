@@ -283,35 +283,35 @@ function MathVerseChat(){
     }finally{setBusy(false);}
   };
   const suggestions=["Explain the derivative of x².","What is a rigorous definition of continuity?","Prove that √2 is irrational."];
-  return h("section",{id:"ask-mathverse",className:"mv-ai-section","aria-labelledby":"mv-ai-title"},
-    h("div",{className:"mv-ai-heading"},
-      h("span",{className:"universe-kicker"},"YOUR MATHEMATICAL COMPANION"),
-      h("h2",{id:"mv-ai-title"},"Ask MATHVERSE AI"),
-      h("p",null,"Explore concepts, work through proofs, and ask questions from elementary mathematics to advanced university topics.")
+  return React.createElement("section",{id:"ask-mathverse",className:"mv-ai-section","aria-labelledby":"mv-ai-title"},
+    React.createElement("div",{className:"mv-ai-heading"},
+      React.createElement("span",{className:"universe-kicker"},"YOUR MATHEMATICAL COMPANION"),
+      React.createElement("h2",{id:"mv-ai-title"},"Ask MATHVERSE AI"),
+      React.createElement("p",null,"Explore concepts, work through proofs, and ask questions from elementary mathematics to advanced university topics.")
     ),
-    h("div",{className:"mv-ai-shell"},
-      h("div",{className:"mv-ai-top"},
-        h("div",{className:"mv-ai-brand"},
-          h("span",{className:"mv-ai-orb","aria-hidden":"true"},"∑"),
-          h("span",null,"MATHVERSE AI",h("br"),h("span",{className:"mv-ai-status"},"Ready to explore"))
+    React.createElement("div",{className:"mv-ai-shell"},
+      React.createElement("div",{className:"mv-ai-top"},
+        React.createElement("div",{className:"mv-ai-brand"},
+          React.createElement("span",{className:"mv-ai-orb","aria-hidden":"true"},"∑"),
+          React.createElement("span",null,"MATHVERSE AI",React.createElement("br"),React.createElement("span",{className:"mv-ai-status"},"Ready to explore"))
         ),
-        h("button",{type:"button",onClick:()=>setMessages([{role:"model",text:"Welcome! I’m MATHVERSE AI — your mathematical companion. Ask me about mathematics, proofs, concepts, or this website."}]),title:"Clear conversation"},"New chat")
+        React.createElement("button",{type:"button",onClick:()=>setMessages([{role:"model",text:"Welcome! I’m MATHVERSE AI — your mathematical companion. Ask me about mathematics, proofs, concepts, or this website."}]),title:"Clear conversation"},"New chat")
       ),
-      h("div",{className:"mv-ai-messages",ref:messageBox,"aria-live":"polite","aria-label":"Chat conversation"},
-        messages.map((m,i)=>h("article",{key:i,className:"mv-ai-message "+m.role},
-          h("div",{className:"mv-ai-message-label"},m.role==="user"?"YOU":m.role==="error"?"NOTICE":"MATHVERSE AI"),
-          h("div",{className:"mv-ai-content",dangerouslySetInnerHTML:{__html:chatMarkdown(m.text)}})
+      React.createElement("div",{className:"mv-ai-messages",ref:messageBox,"aria-live":"polite","aria-label":"Chat conversation"},
+        messages.map((m,i)=>React.createElement("article",{key:i,className:"mv-ai-message "+m.role},
+          React.createElement("div",{className:"mv-ai-message-label"},m.role==="user"?"YOU":m.role==="error"?"NOTICE":"MATHVERSE AI"),
+          React.createElement("div",{className:"mv-ai-content",dangerouslySetInnerHTML:{__html:chatMarkdown(m.text)}})
         )),
-        busy?h("div",{className:"mv-ai-typing",role:"status"},"MATHVERSE AI is thinking…"):null
+        busy?React.createElement("div",{className:"mv-ai-typing",role:"status"},"MATHVERSE AI is thinking…"):null
       ),
-      h("div",{className:"mv-ai-suggestions"},
-        suggestions.map(s=>h("button",{type:"button",key:s,onClick:()=>setInput(s)},s))
+      React.createElement("div",{className:"mv-ai-suggestions"},
+        suggestions.map(s=>React.createElement("button",{type:"button",key:s,onClick:()=>setInput(s)},s))
       ),
-      h("form",{className:"mv-ai-form",onSubmit:send},
-        h("textarea",{value:input,onChange:e=>setInput(e.target.value),onKeyDown:e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send(e);}},maxLength:4000,rows:2,placeholder:"Ask a mathematical question…","aria-label":"Your question",disabled:busy}),
-        h("button",{className:"hot mv-ai-send",type:"submit",disabled:busy||!input.trim()},h("span",null,"Send")," ↑")
+      React.createElement("form",{className:"mv-ai-form",onSubmit:send},
+        React.createElement("textarea",{value:input,onChange:e=>setInput(e.target.value),onKeyDown:e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send(e);}},maxLength:4000,rows:2,placeholder:"Ask a mathematical question…","aria-label":"Your question",disabled:busy}),
+        React.createElement("button",{className:"hot mv-ai-send",type:"submit",disabled:busy||!input.trim()},React.createElement("span",null,"Send")," ↑")
       ),
-      h("p",{className:"mv-ai-footnote"},"MATHVERSE AI can make mistakes. Check important mathematical arguments and results.")
+      React.createElement("p",{className:"mv-ai-footnote"},"MATHVERSE AI can make mistakes. Check important mathematical arguments and results.")
     )
   );
 }
