@@ -86,7 +86,7 @@ function Card({ p, owner, edit, reload }) {
     ${err && h`<p role="alert">${err}</p>`}</article>`;
 }
 function Projects() {
-  const [cat, setCat] = S("All"), [items, setItems] = S(() => sb ? null : PROJECTS.map(fromFile)), [owner, setOwner] = S(false), [form, setForm] = S(null), [login, setLogin] = S(false), [q, setQ] = S(""), [err, setErr] = S("");
+  const [cat, setCat] = S("All"), [items, setItems] = S(() => sb ? null : PROJECTS.map(fromFile)), [owner, setOwner] = S(false), [form, setForm] = S(null), [login, setLogin] = S(false), [q, setQ] = S(""), [searchOpen, setSearchOpen] = S(false), [err, setErr] = S("");
   const reload = async () => {
     const { data, error } = await sb.from("projects").select("*").order("created_at", { ascending: false });
     if (error) { setErr("Could not reach project storage. Showing the built-in list."); setItems(PROJECTS.map(fromFile)); } else { setErr(""); setItems(data); }
@@ -101,7 +101,7 @@ function Projects() {
   return h`<section id="projects"><h2>Projects</h2>
     <div><button className="hot add" onClick=${() => sb && !owner ? setLogin(true) : setForm({})}>+ Add New Project</button>
     ${sb && h`<button onClick=${() => owner ? sb.auth.signOut() : setLogin(true)}>${owner ? "Sign out" : "Owner sign in"}</button>`}</div>
-    <input type="search" aria-label="Search projects" placeholder="Search projects" value=${q} onChange=${e => setQ(e.target.value)}/><div className="filters">${["All", ...CATEGORIES].map(k => h`<button key=${k} className=${k === cat ? "hot" : ""} aria-pressed=${k === cat} onClick=${() => setCat(k)}>${k}</button>`)}</div>
+    <div className="project-tools"><button className="project-search-toggle" type="button" aria-label=${searchOpen ? "Close project search" : "Search projects"} aria-expanded=${searchOpen} onClick=${() => { setSearchOpen(v => !v); if (searchOpen) setQ(""); }}>⌕</button>${searchOpen && h`<input className="project-search-input" type="search" aria-label="Search projects" placeholder="Search projects…" value=${q} onChange=${e => setQ(e.target.value)} autoFocus/>`}<select className="project-category-select" aria-label="Filter projects by category" value=${cat} onChange=${e => setCat(e.target.value)}>${["All", ...CATEGORIES].map(k => h`<option value=${k}>${k === "All" ? "All categories" : k}</option>`)}</select></div>
     ${err && h`<p role="alert">${err}</p>`}
     ${items === null ? h`<p className="card">Loading projects…</p>` : list.length ? h`<div className="grid">${list.map(p => h`<${Card} key=${p.id} p=${p} owner=${owner} edit=${setForm} reload=${reload}/>`)}</div>` : h`<p className="card">No projects in this category yet.</p>`}
     ${form && h`<${ProjectForm} old=${form} ready=${!!sb && owner} close=${() => setForm(null)} done=${reload}/>`}
