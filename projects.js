@@ -31,19 +31,6 @@ const PROJECTS = [
       paper: "",
       pdf: "projects/vectors-matrix-transformations-eigenvalues-eigenvectors.pdf.pdf"
     }
-  },
-  {
-    title: "MATHVERSE",
-    description: "An interactive website for exploring mathematics, with topic pages, a lab and quizzes.",
-    category: "Programming",
-    tech: ["React", "JavaScript", "Plotly.js", "MathJax"],
-    image: "images/mathverse.svg",
-    links: {
-      live: "https://salmanrohan-mathdu.github.io/mathverse/",
-      github: "https://github.com/salmanrohan-mathdu/mathverse",
-      paper: "",
-      pdf: ""
-    }
   }
 ];
 
