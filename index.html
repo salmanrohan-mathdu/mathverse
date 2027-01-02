@@ -430,6 +430,12 @@ table{border-collapse:collapse}td,th{border:1px solid var(--line);padding:.2rem 
   .topic-grid>.card p{font-size:.72rem;line-height:1.35;-webkit-line-clamp:2}
 }
 
+
+/* Progressive disclosure keeps the home topic directory short */
+.topic-directory{margin:1rem 0 1.5rem}
+.topic-expand{display:flex;align-items:center;justify-content:center;gap:.55rem;margin:1rem auto 0;padding:.65rem 1.15rem;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;font-size:.88rem;font-weight:650;cursor:pointer}
+.topic-expand:hover{border-color:#8b5cf6;transform:translateY(-1px)}
+
 </style>
 </head>
 <body>
@@ -592,13 +598,13 @@ function MathVerseChat(){
   );
 }
 
-function App(){const[page,sp]=S(location.hash.slice(1)||"home"),[marks,sm]=S(load),[q,sq]=S(""),[,theme]=S(0),[menuOpen,setMenuOpen]=S(false);
+function App(){const[page,sp]=S(location.hash.slice(1)||"home"),[marks,sm]=S(load),[q,sq]=S(""),[,theme]=S(0),[menuOpen,setMenuOpen]=S(false),[showAllTopics,setShowAllTopics]=S(false);
 E(()=>{const f=()=>{sp(location.hash.slice(1)||"home");sq("");if(!SECTIONS.includes(location.hash.slice(1)))scrollTo(0,0)};addEventListener("hashchange",f);return()=>removeEventListener("hashchange",f)},[]);
 E(()=>{if(SECTIONS.includes(page))go(page)},[page]);
 const toggle=()=>{const d=document.documentElement;d.dataset.theme=d.dataset.theme==="dark"?"light":"dark";theme(x=>x+1)};
 const save=id=>{const m=marks.includes(id)?marks.filter(x=>x!==id):[...marks,id];sm(m);try{localStorage.setItem("mv",JSON.stringify(m))}catch(e){}};
 const cards=list=>h`<div className="grid">${list.map(t=>h`<a className="card" key=${t[0]} href=${"#t-"+t[0]}><h3>${t[1]}</h3><p>${t[2]}</p></a>`)}</div>`;
-const topicCards=h`<div className="grid topic-grid">${topics.map(t=>h`<a className="card" key=${t[0]} href=${"#t-"+t[0]}><h3>${t[1]}</h3><p>${t[2]}</p></a>`)}</div>`;
+const visibleTopics=showAllTopics?topics:topics.slice(0,6);const topicCards=h`<section className="topic-directory"><div className="grid topic-grid">${visibleTopics.map(t=>h`<a className="card" key=${t[0]} href=${"#t-"+t[0]}><h3>${t[1]}</h3><p>${t[2]}</p></a>`)}</div><button className="topic-expand" type="button" aria-expanded=${showAllTopics} onClick=${()=>setShowAllTopics(v=>!v)}>${showAllTopics?"Show fewer topics":"View all "+topics.length+" topics"} <span aria-hidden="true">${showAllTopics?"↑":"↓"}</span></button></section>`;
 const t=topics.find(t=>"t-"+t[0]===page),s=q.trim().toLowerCase();let body;
 if(s){const hit=topics.filter(t=>(t[1]+t[2]+t[4]).toLowerCase().includes(s)),fh=facts.filter(f=>(f[0]+f[2]).toLowerCase().includes(s)),ph=people.filter(p=>p.join(" ").toLowerCase().includes(s));body=h`<h2>Search results</h2>${cards(hit)}${fh.map(f=>h`<p key=${f[0]}><a href="#discoveries" onClick=${()=>sq("")}>${f[0]}</a></p>`)}${ph.map(p=>h`<p key=${p[0]}><a href="#people" onClick=${()=>sq("")}>${p[0]}</a></p>`)}${!(hit.length+fh.length+ph.length)&&h`<p>Nothing found. Try “prime” or “matrix”.</p>`}`}
 else if(t)body=h`<article key=${t[0]}><h2>${t[1]}</h2><button aria-pressed=${marks.includes(t[0])} onClick=${()=>save(t[0])}>${marks.includes(t[0])?"★ Saved":"☆ Save topic"}</button><div className="card"><p>${t[2]}</p>${t[3].map(x=>h`<${Tex} key=${x} t=${x}/>`)}<h3>Example</h3><p>${t[4]}</p><${Plot} data=${t[5]}/></div><a href="#lab">Try it in the lab</a></article>`;
